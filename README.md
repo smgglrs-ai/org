@@ -27,7 +27,7 @@ blob, a booted OS.
 
 | Project | What it is | Proof surface |
 |---|---|---|
-| [tempura](https://github.com/smgglrs-ai/tempura) | LLM inference engine + server; a verified-native alternative to llama.cpp / vllm | Kani, Verus, TLA+, DualPipeline, Lean `#[verify]` on GPU kernels |
+| [tempura](https://github.com/smgglrs-ai/tempura) | LLM inference engine + server — aims to be the verified-native alternative to llama.cpp / vllm; today: llama.cpp-class single-tenant performance with reference-anchored parity on Llama-3.1-8B | Kani, Verus, TLA+, DualPipeline, Lean `#[verify]` on GPU kernels |
 | [dashi](https://github.com/smgglrs-ai/dashi) | Deterministic training rig for interpretability research — dashi trains, tempura inspects | Kani, Verus, TLA+, finite-difference gradient gates |
 | [zeolite](https://github.com/smgglrs-ai/zeolite) | Intel NPU stack: a Rust NPU compiler + drop-in Level Zero driver, byte-identical to Intel's blobs | `l0diff` differential harness, Kani, Verus |
 | [navra](https://github.com/smgglrs-ai/navra) | Secure agentic AI framework: MCP gateway, agent SDK, flow engine with infrastructure-enforced security | Verus-verified IFC lattice, Kani, TLA+, adversarial audits |
