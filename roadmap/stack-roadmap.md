@@ -7,6 +7,26 @@ histories mined across projects (2026-10-26 → 2026-12-23).
 
 ---
 
+## 0. The economic model (owner reframe, 2026-12-23)
+
+This is an R&D program running on free tokens: **production is cheap;
+integration is the scarce resource.** Portfolio decisions optimize the
+scarce resources — the owner's review attention, merge cadence,
+verification windows (fishtank/GB10 compute), and narrative debt — not
+engineer-hours. Consequences:
+- Demand-validation applies at productization time, not exploration
+  time. "No external demand" is untested, not disproven — the demand
+  test IS a deliverable (publish, announce, demo), not a gate on R&D.
+- The characteristic failure mode is un-integrated accumulation, not
+  waste: cheap output must not outrun the merge/verify cadence. The
+  structural fix is a standing merge cadence with an owned claim (the
+  `lab` lease extended to main), archive-on-merge for status entries,
+  and line budgets on policy files.
+- Opportunity-cost arguments ("X instead of Y") are attention-budget
+  arguments. State them that way.
+
+---
+
 ## 1. The picture
 
 ```
@@ -215,11 +235,18 @@ spikes — questions the science program should answer as it runs):
   live question) → S6 re-scoped to the ternary-BitNet-transformer
   fallback loop (~3–4 wks) → the showcase ladder. TinyMLM's 6+ month
   bridge waits on both a tempura MLGRU family and dashi's GPU kernels.
-- **C — edge (zeolite):** DeepSeek scheduler surface → the PUBLISH
-  decision (the red-team's 90-day test: publish the byte-identity paper
-  or park the project); S8 re-scoped to the 2-day NPU-physics
-  falsification experiment (llama.cpp OpenVINO backend, NPU vs CPU,
-  decode + prefill + an embedder — not "a decode step").
+- **C — edge (zeolite — KEPT, owner decision 2026-12-23: "scope is
+  reasonable"):** active project. The keep obligations (from the
+  red-team): ci.yml [master]→[main] fix (it has never run); gates FAIL
+  CLOSED off-cache (committed goldens or explicit skip-fail — today they
+  silently skip); l0diff harness source recovered into the repo; the
+  export-surface test (145-symbol claim pinned); README coverage number
+  corrected to the census basis + the register pass. The DeepSeek
+  scheduler surface + round-9 continue as the active thread; S8 is
+  re-scoped to the 2-day NPU-physics experiment (llama.cpp OpenVINO
+  backend NPU-vs-CPU, decode + prefill + an embedder). The byte-identity
+  PAPER stays the highest-leverage publication — now a milestone, not
+  a condition.
 - **D — agents (navra):** the red-team verdict is cut-or-shrink (gateway +
   verified security core, harnesses in CI) — an owner decision, then S9
   only if it survives.
