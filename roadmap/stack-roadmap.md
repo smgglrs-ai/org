@@ -43,7 +43,7 @@ and navra↔tempura (navra serves Ollama/ONNX, never tempura).
 
 ## 2. Project-by-project: role, state, goal
 
-### tempura — the engine (853 commits, most active)
+### tempura — the engine (2,613 commits at origin/main, most active)
 - **Role:** Rust-native LLM inference server; "a real competitor to llama.cpp
   or vllm" (the founding ambition, on record 2026-10-26).
 - **State:** prefill parity with llama.cpp achieved on the 8B Q4_K_M
@@ -142,11 +142,13 @@ serves it with the Kani-decidable {-1,0,1} weight path, every step traced
 and replayable. Both halves exist independently; the bridge is the missing
 middle.
 
-**G1 (tempura)** — already decomposed into the 21 board issues; governed by
-the risk-tier policy. The dependency to respect: TP server wiring (#3)
-depends on the fabric work (#2) and the aarch64 merge (#6) for the GB10
-substrate — whose availability is now uncertain (the lab released the
-cluster; confirm before planning).
+**G1 (tempura)** — decomposed into the board issues; governed by the
+risk-tier policy. CORRECTED 2026-12-23b: aarch64 merged (33875ca) and TP
+server wiring landed (r26/r30) — the original dependency chain here cited
+closed issues. The GB10 cluster is CONFIRMED available (2026-12-23 probe,
+all three nodes idle; d33b cleared since 2026-12-09). The production-path
+repairs (#23 ignition, #24 retention) precede any tok/s lever per the
+red-team refocus.
 
 **G3 (zeolite)** — backward: npu-intel backend ⇒ real-LLM byte-identity
 across the supported corpus ⇒ the DeepSeek scheduler surface closed. The
@@ -189,7 +191,7 @@ and its exit criterion.
 | S7 | Deterministic GPU DP step | Can one dp_step run on GPU bit-exact vs the CPU reference under fixed reduction orders? | 3-4 wk | bit-exact step, or the impossibility class documented + fallback defined | E1 |
 | S8 | npu-intel bring-up probe | What does it take to compile one tempura kernel (RMSNorm) through zeolite and run one decode step on Lunar Lake? | 1-2 wk | e2e decode step on NPU, or ranked blockers | E3 |
 | S9 | navra↔tempura backend | Does tempura pass navra's OpenAI-compat ModelBackend + what does the security layer add for inference (IFC over traces, tool gating)? | ~1 wk | agent chatting through tempura with audit-blackbox entries | E4 |
-| S10 | Ternary scale decision | How many B parameters make sense for the ternary showcase (Granite-scale data vs TinyMLM capacity vs the wd-basin negative)? | ~1 wk | a scale recommendation + the training plan (host, duration, rung ladder) | E2 |
+| S10 | ~~Ternary scale decision~~ **DECIDED 2026-12-22** — ladder: 100M×20B → 370M×30B flagship → 1B×50B on a Granite slice; placement codified (laptop dev, fishtank default host, GB10s the ablation farm). Red-team note: the 370M×30B "1–3 weeks" hides 2–4 months of greenfield deterministic GPU training kernels; the honest near-term loop is the ternary-BitNet-transformer fallback (~3–4 wks), NOT the TinyMLM bridge (~6+ months: tempura has no MLGRU inference path) | E2 |
 
 **Explicit open research questions carried from the session trail** (not
 spikes — questions the science program should answer as it runs):
@@ -205,14 +207,27 @@ spikes — questions the science program should answer as it runs):
 
 ## 6. Sequencing (parallel tracks)
 
-- **A — product (tempura):** the 21 board issues; aarch64 first (unblocks
-  the GB10 substrate everything else might want).
-- **B — science (dashi):** the in-flight arms (b512 verdicts, bin-40,
-  B=384) → S10 (scale decision) → S6 (bridge) → the showcase ladder.
-- **C — edge (zeolite):** DeepSeek scheduler fidelity → S8.
-- **D — agents (navra):** reactivation decision → S9.
-- **E — TCB (Nova play):** S1 now (cheap, unblocks the whole middle game);
-  S2+S3 in parallel; S4 next; S5 gated on hardware.
+- **A — product (tempura):** the board issues, production-path-first per
+  the red-team refocus (#23 ignition → #24 retention → #25 block-granular
+  prefix, then the tok/s levers); the TP/EP GB10 line PAUSES after r34
+  (the phase bought memory nobody needs on hardware that already has it).
+- **B — science (dashi):** the 90k wd-0.01 probe (the basin bracket's last
+  live question) → S6 re-scoped to the ternary-BitNet-transformer
+  fallback loop (~3–4 wks) → the showcase ladder. TinyMLM's 6+ month
+  bridge waits on both a tempura MLGRU family and dashi's GPU kernels.
+- **C — edge (zeolite):** DeepSeek scheduler surface → the PUBLISH
+  decision (the red-team's 90-day test: publish the byte-identity paper
+  or park the project); S8 re-scoped to the 2-day NPU-physics
+  falsification experiment (llama.cpp OpenVINO backend, NPU vs CPU,
+  decode + prefill + an embedder — not "a decode step").
+- **D — agents (navra):** the red-team verdict is cut-or-shrink (gateway +
+  verified security core, harnesses in CI) — an owner decision, then S9
+  only if it survives.
+- **E — TCB (Nova play):** PARK beyond S1. The red-team graded the
+  endpoint's value unproven, the uapi occupied by NVIDIA/Red Hat
+  insiders with Vulkan Compute already announced, and the bit-identity
+  oracle bar likely unachievable for a fresh SASS backend. S1 survives
+  as cuda-oxide debugging value only.
 - **E0 throughout:** cuda-oxide patch upstreaming (S1's graph paths depend
   on those patches being load-bearing anyway).
 
@@ -223,7 +238,9 @@ spikes — questions the science program should answer as it runs):
 - Spikes are timeboxed feasibility proofs, never commitments; no scope creep.
 - Verification risk-tiered (2026-12-23); gates fail closed (a vacuous PASS
   is worse than a FAIL); NO Kani/cbmc on the laptop, fishtank always capped.
-- d33b off-limits; nothing multi-GB in /tmp; never multiple server instances.
+- d33b cleared for use since 2026-12-09 (the old "off-limits" constraint
+  is obsolete — the authoritative statement lives in the org AGENTS.md);
+  nothing multi-GB in /tmp; never multiple server instances.
 - The Nova play is a gradient, not a blocker: every track ships value on
   today's seams; TCB reduction proceeds only where a step is independently
   shippable.

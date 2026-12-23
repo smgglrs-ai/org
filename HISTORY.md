@@ -1,8 +1,12 @@
 # The smgglrs-ai history
 
-Recovered 2026-12-23 from the complete record: git histories, session
-transcripts, Claude Code memory files, prompt history, and the Myelix loop
-artifacts. Dates verified against the record; quotes are the founder's own.
+Recovered 2026-12-23 from the recovered record (git, session DBs, Claude
+Code memory + prompts, Gemini CLI, Antigravity); `~/.codex` and
+`~/.cursor` spot-checked (mostly day-job content; one tempura-matching
+cursor transcript noted). Quantitative claims re-verified after the
+self-audit; earlier drafts of this file carried an unverified commit
+count — the corrected numbers below are git-derived. Quotes are the
+founder's own.
 
 ## Timeline
 
@@ -30,7 +34,7 @@ applications — everything local, no cloud*: Syllogis (app) → Rendra
 one component would later transform (rendra → React pivot; smgglrs →
 navra; turbovec → retired from the record).
 
-**Jun 2026 — tempura.** `oxide-serve` scaffolded Jun 14 inside a lean
+**Jun 2026 — tempura.** `oxide-serve` scaffolded Jun 14–15 inside a lean
 loop, Kani proofs and traces committed *before* the first kernel. The
 founding market argument (Jun 15): *"We're building something new that
 needs a differentiation. We have formal proof as one, but we should move
@@ -74,7 +78,7 @@ org's local directory pending a move into the myelix repo.
 
 ## Sources
 
-- Git: tempura (853 commits from Jun 14), navra (1,330 from Mar 29),
+- Git: tempura (2,613 commits at origin/main from Jun 15), navra (1,330 from Mar 29),
   synthos (579 from Sep 2025), zeolite (Nov 25), dashi (Dec 21)
 - Session DBs: ~500 OpenCode sessions (Oct 22 → Dec 23, census-mined)
 - Claude Code: 85 memory files, 22,571 typed prompts (Sep 2025 → Oct 23)
