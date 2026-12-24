@@ -1,0 +1,7 @@
+{%- set repo = repo | default(value="org") -%}
+{%- if label -%}
+  {%- set text = label -%}
+{%- else -%}
+  {%- set text = "#" ~ number -%}
+{%- endif -%}
+<a class="issue-ref" href="https://github.com/smgglrs-ai/{{ repo }}/issues/{{ number }}" title="Issue {{ number }} in smgglrs-ai/{{ repo }}"><code>{{ text }}</code></a>

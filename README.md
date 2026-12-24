@@ -46,6 +46,10 @@ The org's institutional channel:
 - [`lab/`](./lab) — the lab topology and resource protocol.
 - [`publications/`](./publications) — papers and blog posts. A publication
   here is a reproducible claim: artifacts, seeds, and gates included.
+- [`docs/`](./docs) — the org learning site, deployed at
+  [smgglrs-ai.github.io/org](https://smgglrs-ai.github.io/org): the
+  [method curriculum](https://smgglrs-ai.github.io/org/docs/method/) (the
+  house verification discipline, taught) and the stack pages.
 
 Work tracking: GitHub issues with a [ Projects board](https://github.com/orgs/smgglrs-ai/projects/2)
 across the org's repos. Each project keeps its own `AGENTS.md` (policy) and

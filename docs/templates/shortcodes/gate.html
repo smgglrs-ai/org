@@ -1,0 +1,4 @@
+<div class="gate-callout gate-{{ verdict | lower }}">
+	<div class="gate-header"><span class="gate-verdict">{{ verdict }}</span>{% if title %}<span class="gate-title">{{ title }}</span>{% endif %}</div>
+	<div class="gate-body">{{ body | markdown | safe }}</div>
+</div>

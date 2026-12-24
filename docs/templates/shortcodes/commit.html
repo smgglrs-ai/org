@@ -1,0 +1,7 @@
+{%- set repo = repo | default(value="org") -%}
+{%- if label -%}
+  {%- set text = label -%}
+{%- else -%}
+  {%- set text = hash | truncate(length=10, end="") -%}
+{%- endif -%}
+<a class="commit-ref" href="https://github.com/smgglrs-ai/{{ repo }}/commit/{{ hash }}" title="Commit {{ hash }} in smgglrs-ai/{{ repo }}"><code>{{ text }}</code></a>
