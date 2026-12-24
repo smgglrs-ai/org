@@ -37,15 +37,23 @@ navra; turbovec → retired from the record).
 **THE TOMBSTONES (verified 2026-12-24 inventory):** the tempura pivot
 (June 2026) killed the whole application layer in ~two weeks — rendra
 (v1 complete 2026-05-28, Servo-runtime with hard-won embedding
-knowledge preserved in Claude memory), rendra-ui, rendra-ag-ui, smgglrs
-(navra's direct ancestor, 1,331 commits), syllogis, and rust-ai-stack
-survive only as GitHub remotes — now re-cloned into
+knowledge preserved in Claude memory), rendra-ui, rendra-ag-ui, and
+syllogis survive only as GitHub remotes — now re-cloned into
 `~/Code/github.com/smgglrs-ai/archive/` as the protective copy.
 **turbovec never had a repo** — it died as a plan line in navra's
 tech-watch stage items ("16x memory reduction replacing sqlite-vec").
-A third tooling lineage joined the record: **Antigravity CLI** produced
-tempura's cuTile/oxide dual-path decision (2026-09-17) — the plan
-rescued to `recovered-artifacts/` and moved to tempura's docs/history.
+**CORRECTION (the deep sweep): `smgglrs` was never a dead sibling — it
+IS navra**, the same repo renamed in place (the GitHub redirect
+proves it; archive/smgglrs and navra sit at the identical commit).
+The founding stack's gateway layer became the org's whole framework.
+**The ancestry runs deeper than the org:** myelix (Red Hat GitLab,
+268 commits, 2025-08 → 2026-04 — the AI dev-partner CLI whose loop
+model the lean-archive preserves) is the org's agent-process
+ancestor; groutx/xdp-graph-lib (2026-03, prompt-driven builds) are the
+earliest AI-built work in the namespace. A third tooling lineage
+joined the record: **Antigravity CLI** produced tempura's
+cuTile/oxide dual-path decision (2026-09-17) — the plan rescued to
+`recovered-artifacts/` and moved to tempura's docs/history.
 
 **Jun 2026 — tempura.** `oxide-serve` scaffolded Jun 14–15 inside a lean
 loop, Kani proofs and traces committed *before* the first kernel. The
