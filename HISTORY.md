@@ -50,7 +50,11 @@ The founding stack's gateway layer became the org's whole framework.
 268 commits, 2025-08 → 2026-04 — the AI dev-partner CLI whose loop
 model the lean-archive preserves) is the org's agent-process
 ancestor; groutx/xdp-graph-lib (2026-03, prompt-driven builds) are the
-earliest AI-built work in the namespace. A third tooling lineage
+earliest AI-built work in the namespace. **The arc closes
+(2026-12-24):** navra-as-agentic-system IS myelix revived — one
+continuous repo (mcpd → myelix → smgglrs → navra) whose first harness
+attempt (the Python CLI) now returns with the verified security core,
+the proofs, and the MCP standard it lacked. A third tooling lineage
 joined the record: **Antigravity CLI** produced tempura's
 cuTile/oxide dual-path decision (2026-09-17) — the plan rescued to
 `recovered-artifacts/` and moved to tempura's docs/history.
