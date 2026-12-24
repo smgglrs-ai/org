@@ -29,7 +29,7 @@ redirect: smgglrs-ai/smgglrs → navra, one continuous project.
 **May 2026 — the stack document.** `rust-ai-stack/ARCHITECTURE.md`: a
 layered, open-source Rust stack for *sovereign AI-powered desktop
 applications — everything local, no cloud*: Syllogis (app) → Rendra
-(Servo-based runtime, no Electron) → smgglrs (MCP gateway) → turbovec
+(Servo-based runtime, no Electron) → smgglrs (MCP gateway — now noren) → turbovec
 (vector search). The earliest org-level architecture; two siblings and
 one component would later transform (rendra → React pivot; smgglrs →
 navra; turbovec → retired from the record).
@@ -43,9 +43,10 @@ syllogis survive only as GitHub remotes — now re-cloned into
 **turbovec never had a repo** — it died as a plan line in navra's
 tech-watch stage items ("16x memory reduction replacing sqlite-vec").
 **CORRECTION (the deep sweep): `smgglrs` was never a dead sibling — it
-IS navra**, the same repo renamed in place (the GitHub redirect
+IS noren**, the same repo renamed in place (the GitHub redirect
 proves it; archive/smgglrs and navra sit at the identical commit).
 The founding stack's gateway layer became the org's whole framework.
+**Fifth rename (2026-12-24): navra → noren; konro created as the harness.**
 **The ancestry runs deeper than the org:** myelix (Red Hat GitLab,
 268 commits, 2025-08 → 2026-04 — the AI dev-partner CLI whose loop
 model the lean-archive preserves) is the org's agent-process

@@ -2,7 +2,7 @@
 
 Captured 2026-12-23. Companion to `rust-gpu-stack-nova-play.md` (the GPU TCB
 strategy). Grounded in: the four project repos (tempura, dashi, zeolite,
-navra), the cuda-oxide fork, the nova-play doc, and ~500 OpenCode session
+noren), the cuda-oxide fork, the nova-play doc, and ~500 OpenCode session
 histories mined across projects (2026-10-26 → 2026-12-23).
 
 ---
@@ -31,7 +31,7 @@ engineer-hours. Consequences:
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│ AGENTS + ORCHESTRATION        navra   Rust 🔨  (secure gateway)   │
+│ AGENTS + ORCHESTRATION        noren   Rust 🔨  (secure gateway)   │
 ├──────────────────────────────────────────────────────────────────┤
 │ SERVING / INSPECTION          tempura Rust ✅  (bit-replayable)   │
 ├──────────────────────────────────────────────────────────────────┤
@@ -56,10 +56,10 @@ explicitly trusted and validated differentially (byte-diff vs the reference
 implementation). Nothing in between.
 
 **The loop:** dashi trains deterministically → tempura inspects and serves
-bit-replayably → navra deploys agents over it securely. zeolite and the Nova
+bit-replayably → noren deploys agents over it securely. zeolite and the Nova
 play shrink the trusted base underneath. Today the loop is real except for
 two seams: the dashi→tempura artifact bridge (inspection is dashi-side only)
-and navra↔tempura (navra serves Ollama/ONNX, never tempura).
+and noren↔tempura (noren serves Ollama/ONNX, never tempura).
 
 ## 2. Project-by-project: role, state, goal
 
@@ -103,7 +103,7 @@ and navra↔tempura (navra serves Ollama/ONNX, never tempura).
   DeepSeek scheduler surface), then tempura's stub `npu-intel` backend made
   real — one decode step on Lunar Lake silicon through the stack.
 
-### navra — the secure deployment layer (stale since 2026-11-20)
+### noren — the secure deployment layer (stale since 2026-11-20)
 - **Role:** secure agentic framework — MCP gateway, agent SDK, flow engine;
   security enforced in infrastructure (IFC lattice, signed manifests,
   audit blackbox). Origin: the OpenShell #2378 MCP reference audit.
@@ -112,7 +112,7 @@ and navra↔tempura (navra serves Ollama/ONNX, never tempura).
   fresh-eyes pentest; top backlog NAVRA-194 (multi-replica gateway) and
   NAVRA-195 (sandbox warm pool). Local models = Ollama/ONNX only — the
   tempura seam is unexplored.
-- **Goal G4 (falsifiable):** the stack's serving consumed through navra
+- **Goal G4 (falsifiable):** the stack's serving consumed through noren
   (tempura as a model backend), agents driving research loops with
   IFC-gated trace access; production maturity (194/195) landed.
 
@@ -131,7 +131,7 @@ and navra↔tempura (navra serves Ollama/ONNX, never tempura).
 - **State:** boots to a desktop; active verification-tiering work
   (`synthos-verif-speed`); public in the org.
 - **Direction (deliberately not yet decomposed — owned work):** the
-  substrate under the stack — the same IFC/capability thesis as navra at
+  substrate under the stack — the same IFC/capability thesis as noren at
   the OS layer; verified user-space GPU driver monomers relevant to the
   Nova play's driver story; long-term, tempura edge inference on synthos.
   The org-level goal G6 if it earns one: one tempura decode step served on
@@ -175,8 +175,8 @@ across the supported corpus ⇒ the DeepSeek scheduler surface closed. The
 bridge probe can start in parallel (it uses the Qwen path that already
 works).
 
-**G4 (navra)** — independent; needs a reactivation decision (a month idle).
-The cheap unblock: tempura speaks OpenAI-compat, navra has a typed
+**G4 (noren)** — independent; needs a reactivation decision (a month idle).
+The cheap unblock: tempura speaks OpenAI-compat, noren has a typed
 OpenAI-compat ModelBackend — the seam is one adapter away.
 
 ## 4. Cross-project epics (the board's Cross-project view)
@@ -190,7 +190,7 @@ OpenAI-compat ModelBackend — the seam is one adapter away.
   served by tempura, Kani-proven weight path, full trace replay — the
   flagship demo of the house style.
 - **E3 — Edge inference:** zeolite → tempura `npu-intel`.
-- **E4 — Agents over the stack:** navra reactivation + tempura backend.
+- **E4 — Agents over the stack:** noren reactivation + tempura backend.
 - **E5 — The Nova play:** oracle → uapi → UMD → compiler (years, each step
   ships independently; the seam policy holds until the UMD exists).
 
@@ -210,7 +210,7 @@ and its exit criterion.
 | S6 | dashi↔tempura bridge | What does a dashi checkpoint need (GGUF writer? direct f32?) to load in tempura bit-identically? | 2-3 wk | dashi-trained model served by tempura, matched logits on a fixed prompt | E1 |
 | S7 | Deterministic GPU DP step | Can one dp_step run on GPU bit-exact vs the CPU reference under fixed reduction orders? | 3-4 wk | bit-exact step, or the impossibility class documented + fallback defined | E1 |
 | S8 | npu-intel bring-up probe | What does it take to compile one tempura kernel (RMSNorm) through zeolite and run one decode step on Lunar Lake? | 1-2 wk | e2e decode step on NPU, or ranked blockers | E3 |
-| S9 | navra↔tempura backend | Does tempura pass navra's OpenAI-compat ModelBackend + what does the security layer add for inference (IFC over traces, tool gating)? | ~1 wk | agent chatting through tempura with audit-blackbox entries | E4 |
+| S9 | noren↔tempura backend | Does tempura pass noren's OpenAI-compat ModelBackend + what does the security layer add for inference (IFC over traces, tool gating)? | ~1 wk | agent chatting through tempura with audit-blackbox entries | E4 |
 | S10 | ~~Ternary scale decision~~ **DECIDED 2026-12-22** — ladder: 100M×20B → 370M×30B flagship → 1B×50B on a Granite slice; placement codified (laptop dev, fishtank default host, GB10s the ablation farm). Red-team note: the 370M×30B "1–3 weeks" hides 2–4 months of greenfield deterministic GPU training kernels; the honest near-term loop is the ternary-BitNet-transformer fallback (~3–4 wks), NOT the TinyMLM bridge (~6+ months: tempura has no MLGRU inference path) | E2 |
 
 **Explicit open research questions carried from the session trail** (not
@@ -247,7 +247,7 @@ spikes — questions the science program should answer as it runs):
   backend NPU-vs-CPU, decode + prefill + an embedder). The byte-identity
   PAPER stays the highest-leverage publication — now a milestone, not
   a condition.
-- **D — agents (navra):** the red-team verdict is cut-or-shrink (gateway +
+- **D — agents (noren):** the red-team verdict is cut-or-shrink (gateway +
   verified security core, harnesses in CI) — an owner decision, then S9
   only if it survives.
 - **E — TCB (Nova play):** PARK beyond S1. The red-team graded the
@@ -275,10 +275,10 @@ spikes — questions the science program should answer as it runs):
 ## 8. Sources
 
 - `rust-gpu-stack-nova-play.md` (the GPU TCB strategy, 2026-12-23 capture).
-- Project AGENTS.md/READMEs: tempura, dashi, navra, zeolite.
+- Project AGENTS.md/READMEs: tempura, dashi, noren, zeolite.
 - ~500 OpenCode session histories (opencode-enmaas DB), mined 2026-12-23 by
-  four agents: tempura strategic trail, dashi research program, navra+
+  four agents: tempura strategic trail, dashi research program, noren+
   zeolite, GB10 labs. Key sessions cited inline where load-bearing: the
   nova-play interrogation (2026-12-03), the dashi founding (2026-12-21→23),
-  the navra security campaign (2026-11-18), zeolite's Qwen MISSION COMPLETE
+  the noren security campaign (2026-11-18), zeolite's Qwen MISSION COMPLETE
   (2026-12-11), the GB10 lab closeout (2026-12-11).

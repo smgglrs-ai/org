@@ -13,7 +13,7 @@ blob, a booted OS.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ AGENTS + ORCHESTRATION     navra    — secure MCP gateway     │
+│ AGENTS + ORCHESTRATION     noren    — secure MCP gateway     │
 │ SERVING / INSPECTION       tempura  — bit-replayable engine  │
 │ TRAINING / SCIENCE         dashi    — bit-reproducible rig   │
 │ GPU RUNTIME + TOOLCHAIN    cuda-oxide → the Nova play        │
@@ -30,7 +30,7 @@ blob, a booted OS.
 | [tempura](https://github.com/smgglrs-ai/tempura) | LLM inference engine + server — aims to be the verified-native alternative to llama.cpp / vllm; today: llama.cpp-class single-tenant performance with reference-anchored parity on Llama-3.1-8B | Kani, Verus, TLA+, DualPipeline, Lean `#[verify]` on GPU kernels |
 | [dashi](https://github.com/smgglrs-ai/dashi) | Deterministic training rig for interpretability research — dashi trains, tempura inspects | Kani, Verus, TLA+, finite-difference gradient gates |
 | [zeolite](https://github.com/smgglrs-ai/zeolite) | Intel NPU stack: a Rust NPU compiler + drop-in Level Zero driver, byte-identical to Intel's blobs | `l0diff` differential harness, Kani, Verus |
-| [navra](https://github.com/smgglrs-ai/navra) | Secure agentic AI framework: MCP gateway, agent SDK, flow engine with infrastructure-enforced security | Verus-verified IFC lattice, Kani, TLA+, adversarial audits |
+| [noren](https://github.com/smgglrs-ai/noren) | Secure agentic AI framework: MCP gateway, agent SDK, flow engine with infrastructure-enforced security | Verus-verified IFC lattice, Kani, TLA+, adversarial audits |
 | [synthos](https://github.com/smgglrs-ai/synthos) | Formally-verified microkernel OS: capability security, IFC labels, user-space drivers | Verus 194, Kani 951, TLA+ 39 |
 | [cuda-oxide](https://github.com/smgglrs-ai/cuda-oxide) | Our fork of NVLabs' Rust CUDA toolchain (the trusted seam today; see the Nova play) | Lean `#[verify]` inside the kernel build |
 
