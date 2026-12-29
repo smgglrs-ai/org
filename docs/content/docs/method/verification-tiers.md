@@ -50,7 +50,7 @@ two files participate in; a merge runs the full sweep. Measured on synthos:
 
 Complementarily, every *kernel implementation* declares what it has actually
 earned. This is tempura's mechanism, and the pattern any org project can
-adopt for its equivalent of "kernels" (zeolite's pipeline stages, navra's
+adopt for its equivalent of "kernels" (zeolite's pipeline stages, noren's
 gates):
 
 | Tier | Meaning | Requirements |

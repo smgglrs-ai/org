@@ -17,7 +17,7 @@ pinned to something external.
 {% mermaid() %}
 flowchart TD
     subgraph L7["AGENTS + ORCHESTRATION"]
-        navra["navra — secure MCP gateway"]
+        noren["noren — secure MCP gateway"]
     end
     subgraph L6["SERVING / INSPECTION"]
         tempura["tempura — bit-replayable inference engine"]
@@ -37,7 +37,7 @@ flowchart TD
     subgraph L1["FIRMWARE + SILICON"]
         base["trusted base"]
     end
-    navra ~~~ tempura
+    noren ~~~ tempura
     tempura ~~~ dashi
     dashi ~~~ cuda
     cuda ~~~ zeolite
@@ -115,7 +115,7 @@ forged, incident by incident.
 *Docs: [smgglrs-ai.github.io/tempura](https://smgglrs-ai.github.io/tempura) ·
 [code](https://github.com/smgglrs-ai/tempura)*
 
-## navra — agents that don't trust themselves
+## noren — agents that don't trust themselves
 
 A secure agentic AI framework: MCP gateway, agent SDK, multi-agent flow
 engine, unified behind capability-based security, information flow control,
@@ -124,8 +124,8 @@ trustworthy input it will ever process — other people's prompts. Verus
 proves the IFC lattice; Kani proves the enforcement pipeline invariants
 (168 proofs); every tool call passes the gates.
 
-*Docs: [smgglrs-ai.github.io/navra](https://smgglrs-ai.github.io/navra) ·
-[code](https://github.com/smgglrs-ai/navra)*
+*Docs: [smgglrs-ai.github.io/noren](https://smgglrs-ai.github.io/noren) ·
+[code](https://github.com/smgglrs-ai/noren)*
 
 ## The connective tissue
 

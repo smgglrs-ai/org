@@ -19,7 +19,7 @@ serve, not just the tools themselves.
 The worked instance throughout is
 [tempura](https://github.com/smgglrs-ai/tempura) — the inference engine where
 the method was developed — but the discipline is org-wide: dashi proves its
-gradient gates, zeolite proves its layout pins, navra proves its IFC lattice,
+gradient gates, zeolite proves its layout pins, noren proves its IFC lattice,
 synthos is proof-first by construction.
 
 Read in order the first time:

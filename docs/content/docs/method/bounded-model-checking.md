@@ -36,7 +36,7 @@ space. If it finds one, it provides a concrete counterexample.
 
 Every project in the org carries Kani harnesses for its safety-critical
 arithmetic — tempura's kernel index math, zeolite's C-struct layout pins,
-navra's IFC lattice operations, synthos's capability machinery. The worked
+noren's IFC lattice operations, synthos's capability machinery. The worked
 instance in this section is
 [tempura](https://github.com/smgglrs-ai/tempura), where the discipline was
 developed; the pattern transfers unchanged to the others.

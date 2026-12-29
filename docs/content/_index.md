@@ -35,7 +35,7 @@ content = "The house verification discipline, taught: bounded model checking, re
 
 [[extra.list]]
 title = "The stack"
-content = "Six layers, one house style — <a href='https://github.com/smgglrs-ai/synthos'>synthos</a> (verified OS) up to <a href='https://github.com/smgglrs-ai/navra'>navra</a> (secure agents) — and why each layer's trust boundary is where it is."
+content = "Six layers, one house style — <a href='https://github.com/smgglrs-ai/synthos'>synthos</a> (verified OS) up to <a href='https://github.com/smgglrs-ai/noren'>noren</a> (secure agents) — and why each layer's trust boundary is where it is."
 
 [[extra.list]]
 title = "The record"
@@ -51,7 +51,7 @@ items = [
   { title = "tempura", text = "LLM inference engine + server — the verified-native alternative to llama.cpp / vllm. Kani, Verus, TLA+, DualPipeline, Lean #[verify] on GPU kernels. <a href='https://smgglrs-ai.github.io/tempura'>docs</a>" },
   { title = "dashi", text = "Deterministic training rig: same seed + world size + sharding = bit-identical runs. dashi trains, tempura inspects. <a href='https://smgglrs-ai.github.io/dashi'>docs</a>" },
   { title = "zeolite", text = "Intel NPU stack: a Rust NPU compiler emitting byte-identical blobs to Intel's own, plus a drop-in Level Zero driver validated bit-for-bit against the UMD. <a href='https://smgglrs-ai.github.io/zeolite'>docs</a>" },
-  { title = "navra", text = "Secure agentic AI framework: MCP gateway, agent SDK, flow engine with infrastructure-enforced security. Verus-verified IFC lattice. <a href='https://smgglrs-ai.github.io/navra'>docs</a>" },
+  { title = "noren", text = "Secure agentic AI framework: MCP gateway, agent SDK, flow engine with infrastructure-enforced security. Verus-verified IFC lattice. <a href='https://smgglrs-ai.github.io/noren'>docs</a>" },
   { title = "synthos", text = "Formally-verified microkernel OS: capability security, IFC labels, user-space drivers. The floor of the stack. <a href='https://github.com/smgglrs-ai/synthos'>repo</a>" },
   { title = "cuda-oxide", text = "The Rust CUDA toolchain (fork of NVLabs') — the trusted seam today; the Nova play shrinks the TCB over time. Lean #[verify] inside the kernel build. <a href='https://github.com/smgglrs-ai/cuda-oxide'>repo</a>" },
 ]
