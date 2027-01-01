@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# org repo — pre-commit gate (the owner's 2027-01-01 tool-gating ruling;
+# org AGENTS.md practice 22). Mirrors this repo's CI fast set:
+#   - pages.yml's `zola build` when docs/** is staged (the site gate)
+#   - actionlint on staged .github/workflows/*.yml (the workflow-yml gate)
+# Fail closed. --no-verify is forbidden for agent commits (org law).
+# Setup (once per clone): git config core.hooksPath .githooks
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+fail() { echo "pre-commit gate FAILED: $*" >&2; exit 1; }
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# actionlint on staged workflow YAML
+if grep -qE '^\.github/workflows/[^/]+\.ya?ml$' <<<"$staged"; then
+  command -v actionlint >/dev/null 2>&1 || fail \
+    "actionlint not installed — setup: curl -sL https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz | tar xz -C ~/.local/bin actionlint"
+  mapfile -t yml < <(grep -E '^\.github/workflows/[^/]+\.ya?ml$' <<<"$staged")
+  actionlint "${yml[@]}" || fail "actionlint (workflow yml)"
+fi
+
+# zola build — mirror of pages.yml's Build site step — when docs/** is staged
+if grep -qE '^docs/' <<<"$staged"; then
+  command -v zola >/dev/null 2>&1 || fail \
+    "zola not installed — setup: curl -sL https://github.com/getzola/zola/releases/download/v0.19.2/zola-v0.19.2-x86_64-unknown-linux-gnu.tar.gz | tar xz -C ~/.local/bin zola"
+  (cd docs && zola build >/dev/null) || fail "zola build (pages.yml mirror)"
+fi
+
+echo "org pre-commit gates green (scopes as staged: actionlint / zola)"

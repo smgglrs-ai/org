@@ -203,3 +203,12 @@ Rules:
     architecture findings are recorded, refactors from them get
     their own rounds; gate-neutral design improvements land under
     the change-acceptance ruling.
+22. **Commit-time tool gates (the owner's 2027-01-01 ruling):** every
+    repo's fmt/clippy/actionlint-class set gates COMMITS via its
+    tracked `.githooks/` directory — `git config core.hooksPath
+    .githooks` is repo setup and each repo's AGENTS.md carries the
+    line. The gate set mirrors the repo's CI set, never invented,
+    never weakened; `--no-verify` is forbidden for agent commits. A
+    repo whose own law forbids local builds (noren rule 0) delegates
+    the build-bound gate to its build machine at the repo's recorded
+    cadence.
