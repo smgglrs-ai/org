@@ -57,8 +57,3 @@ items = [
 ]
 
 +++
-+++
-title = "x"
-BAD-TOML-[[[
-+++
-broken front matter
