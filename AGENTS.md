@@ -212,3 +212,11 @@ Rules:
     repo whose own law forbids local builds (noren rule 0) delegates
     the build-bound gate to its build machine at the repo's recorded
     cadence.
+23. **Session handoffs live on the hub issue (org#10), read before
+    dispatch (2027-01-02):** every window's master session posts its
+    morning report AND a next-session brief as comments on
+    smgglrs-ai/org issue #10 — the board-scan alone does not surface
+    comment content, so a fresh session reads org#10's latest
+    comments FIRST (the brief carries the owner's standing rulings,
+    the funded queue order, and the handoff state). Your own window
+    closes the same way: report + brief on org#10, citing each other.
